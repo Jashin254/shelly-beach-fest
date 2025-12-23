@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Beach-inspired palette */
+    --background: 43 50% 96%;
+    --foreground: 193 81% 21%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 193 81% 21%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 193 81% 21%;
+
+    /* Ocean teal primary */
+    --primary: 174 85% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Sand secondary */
+    --secondary: 39 52% 91%;
+    --secondary-foreground: 193 81% 21%;
+
+    --muted: 39 30% 90%;
+    --muted-foreground: 193 40% 40%;
+
+    /* Coral accent */
+    --accent: 14 100% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 39 30% 85%;
+    --input: 39 30% 85%;
+    --ring: 174 85% 35%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --ocean-deep: 193 81% 21%;
+    --ocean-light: 174 85% 45%;
+    --sand-light: 43 60% 96%;
+    --sand-medium: 39 52% 91%;
+    --coral: 14 100% 67%;
+    --coral-dark: 14 80% 55%;
+    --wave-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%230ea5a4' fill-opacity='0.1' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,138.7C672,128,768,160,864,181.3C960,203,1056,213,1152,197.3C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+
+    /* Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(174 85% 35%) 0%, hsl(193 81% 21%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(39 52% 91%) 0%, hsl(14 100% 67% / 0.3) 100%);
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(193 81% 21% / 0.4) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 20px -4px hsl(193 81% 21% / 0.1);
+    --shadow-card-hover: 0 8px 30px -4px hsl(193 81% 21% / 0.15);
+    --shadow-glow: 0 0 40px hsl(174 85% 35% / 0.2);
+
+    /* Font families */
+    --font-display: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 193 81% 8%;
+    --foreground: 43 50% 96%;
+    --card: 193 60% 12%;
+    --card-foreground: 43 50% 96%;
+    --popover: 193 60% 12%;
+    --popover-foreground: 43 50% 96%;
+    --primary: 174 85% 45%;
+    --primary-foreground: 193 81% 8%;
+    --secondary: 193 40% 20%;
+    --secondary-foreground: 43 50% 96%;
+    --muted: 193 40% 18%;
+    --muted-foreground: 43 30% 70%;
+    --accent: 14 100% 67%;
+    --accent-foreground: 0 0% 100%;
+    --border: 193 40% 20%;
+    --input: 193 40% 20%;
+    --ring: 174 85% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .text-gradient-ocean {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-ocean);
+  }
+
+  .bg-gradient-ocean {
+    background-image: var(--gradient-ocean);
+  }
+
+  .bg-gradient-sunset {
+    background-image: var(--gradient-sunset);
+  }
+
+  .wave-pattern {
+    background-image: var(--wave-pattern);
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+  }
+
+  .card-beach {
+    @apply bg-card rounded-2xl p-6 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-beach:hover {
+    box-shadow: var(--shadow-card-hover);
+    @apply -translate-y-1;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-ocean text-primary-foreground font-display font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground font-display font-medium px-6 py-3 rounded-full transition-all duration-300 hover:bg-secondary/80;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-display font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:brightness-110 hover:-translate-y-0.5;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24;
+  }
+
+  .container-beach {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .input-beach {
+    @apply w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute w-full scale-x-0 h-0.5 bottom-0 left-0 bg-primary origin-bottom-right transition-transform duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply scale-x-100 origin-bottom-left;
+  }
+}
+
+@layer utilities {
+  .animate-wave {
+    animation: wave 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-lg;
+}
